@@ -1,0 +1,24 @@
+# Node modules
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local config & IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Project custom
+.gemini/
+.agents/

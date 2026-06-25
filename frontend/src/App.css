@@ -1,0 +1,1150 @@
+/* CSS Layout & Theme matching Reference Image */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Outfit', sans-serif;
+  --bg-app: #f4f6fa;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  
+  /* Primary Theme Colors */
+  --theme-green: #10b981;
+  --theme-green-hover: #ecfdf5;
+  --theme-green-text: #047857;
+  
+  /* Route Colors matching layout */
+  --color-shortest: #3b82f6; /* Blue */
+  --color-shortest-light: #eff6ff;
+  --color-fastest: #10b981; /* Green */
+  --color-fastest-light: #ecfdf5;
+  --color-cheapest: #8b5cf6; /* Purple */
+  --color-cheapest-light: #f5f3ff;
+  
+  --color-closed: #ef4444;
+  --color-construction: #f97316;
+  
+  --bg-map: #070b13;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* App Container */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-app);
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 16px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-left: 8px;
+}
+
+.logo-icon-wrapper {
+  color: var(--theme-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.sidebar-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.menu-item.active {
+  background-color: var(--theme-green-hover);
+  color: var(--theme-green-text);
+}
+
+.menu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-badge {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: bold;
+  color: white;
+}
+
+.menu-badge.red { background-color: var(--color-closed); }
+.menu-badge.orange { background-color: var(--color-construction); }
+.menu-badge.purple { background-color: var(--color-cheapest); }
+
+/* Plan Route Config Card (placed inside sidebar or right panel, let's keep it highly accessible inside the sidebar!) */
+.route-config-card {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-config-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.select-control {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  outline: none;
+  background-color: #f8fafc;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.select-control:focus {
+  border-color: var(--theme-green);
+}
+
+.btn-search {
+  width: 100%;
+  padding: 10px;
+  background: var(--theme-green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
+  transition: all 0.2s ease;
+}
+
+.btn-search:hover {
+  background: #059669;
+}
+
+/* Sidebar Footer Illustration */
+.sidebar-footer {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.city-illustration {
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* MAIN BODY SECTION */
+.app-body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Center Panel (Map & Why This Route) */
+.center-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Map Container with Float elements */
+.map-container {
+  flex: 1;
+  background-color: var(--bg-map);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.map-svg-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.map-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dotted Map Streets */
+.map-grid-pattern {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.02);
+  stroke-width: 1.5;
+}
+
+/* Floating Legend Card on Map (Top-Left) */
+.map-floating-legend {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(11, 19, 32, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 220px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.legend-route-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: all 0.2s ease;
+}
+
+.legend-route-item:hover,
+.legend-route-item.active {
+  opacity: 1;
+}
+
+.legend-route-dot {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.legend-route-dot.shortest { background-color: var(--color-shortest); }
+.legend-route-dot.fastest { background-color: var(--color-fastest); }
+.legend-route-dot.cheapest { background-color: var(--color-cheapest); }
+
+.legend-route-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.legend-route-name {
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.legend-route-stats {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+.legend-separator {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.legend-status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Floating Map Controls (Top-Right) */
+.map-floating-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1000;
+}
+
+.map-control-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(11, 19, 32, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-control-btn:hover {
+  background: rgba(25, 36, 56, 0.95);
+  color: white;
+}
+
+/* Why This Route Box (under the map) */
+.why-route-card {
+  background: #fffbeb;
+  border: 1.5px solid #fed7aa;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  box-shadow: 0 4px 10px rgba(251, 191, 36, 0.04);
+}
+
+.why-route-icon {
+  background: #fef3c7;
+  color: #d97706;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.why-route-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.why-route-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.why-route-desc {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #78350f;
+  line-height: 1.45;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 20px 0;
+  gap: 16px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar for Right Panel */
+.right-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.right-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.right-panel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* Glassmorphic White Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ROUTE COMPARISON TABLE */
+.comparison-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.comparison-table th {
+  padding: 10px 8px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.comparison-table th:first-child {
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.comparison-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 500;
+  text-align: center;
+}
+
+.comparison-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Table Column highlights */
+.col-shortest { color: var(--color-shortest); font-weight: 700 !important; }
+.col-fastest { color: var(--color-fastest); font-weight: 700 !important; }
+.col-cheapest { color: var(--color-cheapest); font-weight: 700 !important; }
+
+/* Traffic values */
+.traffic-light { color: #16a34a; font-weight: bold; }
+.traffic-moderate { color: #d97706; font-weight: bold; }
+.traffic-heavy { color: #dc2626; font-weight: bold; }
+
+.btn-full-comparison {
+  width: 100%;
+  padding: 10px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-full-comparison:hover {
+  background-color: #2563eb;
+}
+
+/* CHEAPEST ROUTE - BUS STOPS CARD */
+.transit-timeline-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bus-timeline-wrapper {
+  flex: 1;
+}
+
+.bus-stops-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 18px;
+  margin-top: 8px;
+}
+
+.bus-stops-timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: #e2d9f3;
+  border-left: 2px dashed var(--color-cheapest);
+}
+
+.timeline-stop {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-bottom: 16px;
+}
+
+.timeline-stop:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-stop::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  border: 2.5px solid var(--color-cheapest);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.1);
+}
+
+.timeline-stop.start::before {
+  border-color: var(--color-shortest);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.timeline-stop-badge {
+  font-size: 0.65rem;
+  background-color: var(--color-shortest-light);
+  color: var(--color-shortest);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  font-weight: 700;
+}
+
+.bus-stops-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-cheapest);
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.bus-illustration-wrapper {
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bus-illustration {
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+/* ROAD SIMULATOR CARD */
+.simulator-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sim-road-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.sim-road-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.sim-road-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sim-road-nodes {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.sim-btn-group {
+  display: flex;
+  gap: 4px;
+}
+
+.sim-btn {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sim-btn:hover {
+  background: #f1f5f9;
+}
+
+.sim-btn.active.close {
+  background: var(--color-closed);
+  color: white;
+  border-color: var(--color-closed);
+}
+
+.sim-btn.active.construction {
+  background: var(--color-construction);
+  color: white;
+  border-color: var(--color-construction);
+}
+
+.simulator-controls::-webkit-scrollbar {
+  width: 4px;
+}
+.simulator-controls::-webkit-scrollbar-track {
+  background: transparent;
+}
+.simulator-controls::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+/* Leaflet Interactive Map styling */
+.leaflet-map-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #070b13;
+}
+
+/* Leaflet Container overrides */
+.leaflet-container {
+  background-color: #070b13 !important;
+  font-family: var(--font-sans);
+}
+
+/* Custom Delhi Landmark Marker styles */
+.custom-pin-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pin-bubble {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: white;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 3px 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  top: -24px;
+  letter-spacing: 0.5px;
+  z-index: 1000;
+  animation: bouncePin 1s ease infinite alternate;
+}
+
+.pin-bubble.dest {
+  color: #34d399;
+}
+
+.pin-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  background: #2563eb;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
+  position: relative;
+  margin-top: 4px;
+}
+
+.pin-marker.dest {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+
+.pin-marker::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+.pin-shadow {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  width: 10px;
+  height: 3px;
+  position: absolute;
+  bottom: -4px;
+  left: 45%;
+  filter: blur(1.5px);
+}
+
+/* Bounce animation for pin bubbles */
+@keyframes bouncePin {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-3px); }
+}
+
+/* Intermediate Nodes (Small circles with labels) */
+.custom-circle-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background-color: #0f172a;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.node-label {
+  position: absolute;
+  top: 14px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+  background-color: rgba(15, 23, 42, 0.85);
+  padding: 1px 4px;
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: all 0.2s ease;
+}
+
+.custom-circle-node:hover .node-label {
+  color: white;
+  background-color: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+}
+
+.custom-circle-node:hover .node-dot {
+  transform: scale(1.2);
+  border-color: #38bdf8;
+}
+
+/* Midpoint Indicator Icons for road block status */
+.map-mid-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.map-mid-indicator:hover {
+  transform: scale(1.15);
+}
+
+.map-mid-indicator.closed {
+  background-color: #ef4444;
+}
+
+.map-mid-indicator.construction {
+  background-color: #f97316;
+}
+
+/* Tooltip styles */
+.map-tooltip {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  border-radius: 8px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Route polyline glowing and dash animation */
+.route-polyline {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke-width 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.route-polyline.active {
+  stroke-dasharray: 8 6;
+  animation: routeDash 1.4s linear infinite;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.route-polyline.shortest.active {
+  filter: drop-shadow(0 0 4px #3b82f6);
+}
+
+.route-polyline.fastest.active {
+  filter: drop-shadow(0 0 4px #10b981);
+}
+
+.route-polyline.cheapest.active {
+  filter: drop-shadow(0 0 4px #8b5cf6);
+}
+
+/* Responsive grid styling */
+@media (max-width: 1024px) {
+  .app-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    overflow-y: auto;
+  }
+  .right-panel {
+    padding: 0 20px 20px 20px;
+    height: auto;
+  }
+  .center-panel {
+    height: 500px;
+  }
+}
+
+/* RouteIQ Search Console Styling */
+.search-console-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.search-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.input-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.text-input {
+  width: 100%;
+  padding: 10px 32px 10px 30px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.text-input:focus {
+  border-color: var(--theme-green);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.input-icon {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+}
+
+.input-icon.source-icon {
+  color: #3b82f6; /* Blue for Start */
+}
+
+.input-icon.dest-icon {
+  color: #ef4444; /* Red for Destination */
+}
+
+.input-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-clear-btn:hover {
+  color: #64748b;
+}
+
+/* Suggestions Dropdown Overlay */
+.suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-top: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 1100;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.suggestion-item:hover {
+  background-color: #f1f5f9;
+}
+
+/* Category Suggestions Chips */
+.poi-suggestions-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.section-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.suggestion-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggestion-chip {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.suggestion-chip.hospital-chip {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.suggestion-chip.hospital-chip:hover {
+  background-color: #fecaca;
+  transform: translateY(-1px);
+}
+
+.suggestion-chip.pump-chip {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+
+.suggestion-chip.pump-chip:hover {
+  background-color: #fef08a;
+  transform: translateY(-1px);
+}
+
+/* Travel History styling */
+.travel-history-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateX(2px);
+}
+
+.history-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.history-path {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.history-empty {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 10px 0;
+  font-style: italic;
+}
